@@ -64,3 +64,20 @@ class GraphMemory:
             if text:
                 pairs.append((node_id, str(text)))
         return pairs
+
+    def find_node_ids_by_text(self, text: str) -> list[str]:
+        target = text.strip().lower()
+        if not target:
+            return []
+        matches: list[str] = []
+        for node_id, data in self.iter_nodes():
+            node_text = str(data.get("text", "")).strip().lower()
+            if node_text == target:
+                matches.append(node_id)
+        return matches
+
+    def update_node(self, node_id: str, **attrs: object) -> None:
+        if node_id not in self.G:
+            return
+        for key, value in attrs.items():
+            self.G.nodes[node_id][key] = value

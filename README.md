@@ -17,14 +17,16 @@ This initial milestone includes:
   - NLI cross-encoder check (`cross-encoder/nli-deberta-v3-small`)
 - runnable proof-of-concept script
 
-## Milestone 2 (current)
+## Milestone 3 (current)
 
 - rule-based claim extraction from user + LLM turns
 - `ConversationMemory` orchestration:
   - extract claims from turn
   - detect contradictions against graph memory
   - write claims + contradiction edges into graph
-- conversation demo script for multi-turn updates
+- SQLite-backed feedback store (`FeedbackStore`) for user corrections
+- correction flow writes training signals + updates graph with `refines` relations
+- demo scripts for multi-turn updates and correction logging
 
 ## Quick start
 
@@ -35,6 +37,7 @@ source .venv/bin/activate
 pip install -e .
 python scripts/proof_of_concept.py
 python scripts/conversation_demo.py
+python scripts/feedback_demo.py
 ```
 
 The first run downloads model weights, which may take a few minutes.
@@ -47,19 +50,21 @@ lumen-agent/
 │   ├── __init__.py
 │   ├── conversation.py
 │   ├── extractor.py
+│   ├── feedback.py
 │   ├── schemas.py
 │   ├── nli.py
 │   └── graph.py
 ├── scripts/
 │   └── proof_of_concept.py
 │   └── conversation_demo.py
+│   └── feedback_demo.py
 ├── pyproject.toml
 └── README.md
 ```
 
 ## Next milestones
 
-1. Add feedback store (`feedback.py`) with SQLite
-2. Add retrieval/context builder for next-turn prompts
-3. Add post-session refinement + community detection
-4. Add LLM-backed extractor adapter (replace/augment rule-based extractor)
+1. Add retrieval/context builder for next-turn prompts
+2. Add post-session refinement + community detection
+3. Add LLM-backed extractor adapter (replace/augment rule-based extractor)
+4. Add extraction quality metrics over corrections (precision/recall tracking)
