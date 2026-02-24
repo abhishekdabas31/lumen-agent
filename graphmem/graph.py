@@ -56,3 +56,11 @@ class GraphMemory:
 
     def iter_nodes(self) -> Iterable[tuple[str, dict]]:
         return self.G.nodes(data=True)
+
+    def node_text_pairs(self) -> list[tuple[str, str]]:
+        pairs: list[tuple[str, str]] = []
+        for node_id, data in self.iter_nodes():
+            text = data.get("text")
+            if text:
+                pairs.append((node_id, str(text)))
+        return pairs
