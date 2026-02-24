@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # lumen-agent
 
 `lumen-agent` is an agentic memory layer for conversations.
@@ -68,3 +69,6 @@ lumen-agent/
 2. Add post-session refinement + community detection
 3. Add LLM-backed extractor adapter (replace/augment rule-based extractor)
 4. Add extraction quality metrics over corrections (precision/recall tracking)
+=======
+# lumen-agent
+>>>>>>> origin/main
